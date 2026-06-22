@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Classroom Manager</title>
+    <style>
+        body { font-family: sans-serif; display: flex; height: 100vh; margin: 0; }
+        .sidebar { width: 200px; background: #f0f0f0; padding: 20px; }
+        .main-content { flex: 1; padding: 20px; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .nav-btn { display: block; width: 100%; padding: 10px; margin-bottom: 5px; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <button class="nav-btn" onclick="showTab('roster')">Roster</button>
+        <button class="nav-btn" onclick="showTab('attendance')">Attendance</button>
+    </div>
+    <div class="main-content">
+        <div id="roster" class="tab-content active">
+            <h3>Student Roster</h3>
+            <table id="rosterTable"><tr><th>Name</th></tr></table>
+        </div>
+        <div id="attendance" class="tab-content">
+            <h3>Attendance</h3>
+            <table id="attendanceTable"><tr><th>Name</th><th>Status</th></tr></table>
+        </div>
+    </div>
+    <script>
+        // Simple state management
+        let students = [{name: 'Student A', status: 'Present'}];
+        
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        
+        // Initial render
+        console.log('Classroom system initialized');
+    </script>
+</body>
+</html>
